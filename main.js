@@ -145,16 +145,16 @@ ipcMain.handle('execute-winget-install', async (event, apps) => {
 ipcMain.handle('download-bat-backup', async (_event, apps) => {
   const packages = (Array.isArray(apps) ? apps : []).map(item => typeof item === 'string' ? { wingetId: item } : item).filter(item => typeof item?.wingetId === 'string' && /^[\w.+-]+$/.test(item.wingetId));
   if (!packages.length) throw new Error('Selecione pelo menos um aplicativo com ID winget válido.');
-  const lines = ['@echo off', 'setlocal', 'title SetupMaster - Backup', 'echo SetupMaster - instalacao de aplicativos', ''];
+  const lines = ['@echo off', 'setlocal EnableDelayedExpansion', 'title SetupMaster - Backup', 'echo SetupMaster - instalacao de aplicativos', ''];
   packages.forEach(item => {
     const id=item.wingetId;
     const source=item.source==='msstore'?' --source msstore':'';
-    lines.push(`echo Instalando ${id}...`, `winget install --id "${id}" -e${source} --silent --accept-package-agreements --accept-source-agreements`, 'if errorlevel 1 (', `  echo ERRO: falha ao instalar ${id} com codigo %ERRORLEVEL%`, ') else (', `  echo OK: ${id} instalado`, ')', '');
+    lines.push(`echo Instalando ${id}...`, `winget install --id "${id}" -e${source} --silent --accept-package-agreements --accept-source-agreements`, 'if !errorlevel! neq 0 (', `  echo ERRO: falha ao instalar ${id} com codigo !errorlevel!`, ') else (', `  echo OK: ${id} instalado`, ')', '');
   });
   lines.push('echo Processo finalizado.', 'pause', 'endlocal');
   const result = await dialog.showSaveDialog(win, { title: 'Salvar backup de instalação', defaultPath: 'SetupMaster-Backup.bat', filters: [{ name: 'Arquivo BAT', extensions: ['bat'] }] });
   if (result.canceled || !result.filePath) return { canceled: true };
-  require('node:fs').writeFileSync(result.filePath, '\ufeff' + lines.join('\r\n'), 'utf8');
+  require('node:fs').writeFileSync(result.filePath, lines.join('\r\n'), 'utf8');
   return { ok: true, path: result.filePath };
 });
 
@@ -176,10 +176,11 @@ ipcMain.handle('search-winget', async (_event, query) => {
     child.on('error',()=>reject(new Error('Não foi possível iniciar o WinGet. Confira se ele está instalado.')));
     child.on('close',code=>{
       if(code!==0) return reject(new Error(error.trim()||'O WinGet não encontrou resultados.'));
-      const lines=output.split(/\r?\n/), header=lines.findIndex(line=>/^\s*Name\s+Id\s+Version\b/i.test(line));
+      // O cabeçalho muda conforme o idioma do Windows; a linha de traços logo abaixo dele não.
+      const lines=output.split(/\r?\n/).map(line=>line.split('\r').pop()), header=lines.findIndex(line=>/^-{10,}\s*$/.test(line))-1;
       if(header<0) return resolve([]);
-      const columns=lines[header].match(/\S+/g)||[], idStart=lines[header].indexOf(columns[1]), versionStart=lines[header].indexOf(columns[2]);
-      const results=lines.slice(header+2).filter(line=>line.trim()&&!/^\s*-{3,}/.test(line)).map(line=>({name:line.slice(0,idStart).trim(),wingetId:line.slice(idStart,versionStart).trim(),version:line.slice(versionStart).trim()})).filter(item=>item.name&&/^[\w.+-]+$/.test(item.wingetId)).slice(0,30);
+      const columns=lines[header].match(/\S+/g)||[], idStart=lines[header].indexOf(columns[1]), versionStart=lines[header].indexOf(columns[2]), versionEnd=columns[3]?lines[header].indexOf(columns[3]):undefined;
+      const results=lines.slice(header+2).filter(line=>line.trim()&&!/^\s*-{3,}/.test(line)).map(line=>({name:line.slice(0,idStart).trim(),wingetId:line.slice(idStart,versionStart).trim(),version:line.slice(versionStart,versionEnd).trim()})).filter(item=>item.name&&/^[\w.+-]+$/.test(item.wingetId)).slice(0,30);
       resolve(results);
     });
   });
@@ -195,7 +196,15 @@ ipcMain.handle('download-custom-app', async (_event, { url, name }) => {
   if(!response.ok||!response.body)throw new Error(`Download falhou: HTTP ${response.status}.`);
   const finalUrl=new URL(response.url);
   if(!['https:','http:'].includes(finalUrl.protocol))throw new Error('O destino do download não é permitido.');
-  await pipeline(Readable.fromWeb(response.body),fs.createWriteStream(result.filePath));
+  // Grava em arquivo temporário para que uma falha não deixe um instalador incompleto no destino.
+  const partial=`${result.filePath}.part`;
+  try {
+    await pipeline(Readable.fromWeb(response.body),fs.createWriteStream(partial));
+    fs.renameSync(partial,result.filePath);
+  } catch (error) {
+    fs.rmSync(partial,{force:true});
+    throw error;
+  }
   return {ok:true,path:result.filePath};
 });
 
@@ -328,6 +337,6 @@ ipcMain.handle('import-list', async () => {
   let contents;
   try { contents = JSON.parse(require('node:fs').readFileSync(result.filePaths[0], 'utf8')); }
   catch { throw new Error('Não foi possível ler o JSON. Escolha um arquivo de lista SetupMaster válido.'); }
-  if (contents.schema !== 'setupmaster-list' || contents.version !== 1) throw new Error('Formato não reconhecido. Importe um JSON exportado pelo SetupMaster.');
+  if (contents?.schema !== 'setupmaster-list' || contents.version !== 1) throw new Error('Formato não reconhecido. Importe um JSON exportado pelo SetupMaster.');
   return { ok: true, list: sanitizeList(contents) };
 });

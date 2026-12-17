@@ -10,11 +10,11 @@
     "prestart": "tailwindcss -i ./src.css -o ./app.css --minify",
     "start": "electron .",
     "predist:win": "tailwindcss -i ./src.css -o ./app.css --minify",
-    "dist:win": "electron-builder --win nsis portable",
-    "dist:setup": "electron-builder --win nsis",
-    "dist:portable": "electron-builder --win portable",
+    "dist:win": "electron-builder --win nsis portable --publish never",
+    "dist:setup": "electron-builder --win nsis --publish never",
+    "dist:portable": "electron-builder --win portable --publish never",
     "predist:dir": "tailwindcss -i ./src.css -o ./app.css --minify",
-    "dist:dir": "electron-builder --win dir"
+    "dist:dir": "electron-builder --win dir --publish never"
   },
   "devDependencies": {
     "electron": "^36.0.0",

@@ -1,7 +1,7 @@
 const catalog = [
-  ['Launchers de jogos','Steam','Valve.Steam','S','a78bfa'],['Launchers de jogos','Epic Games Launcher','EpicGames.EpicGamesLauncher','E','a78bfa'],['Launchers de jogos','EA app','ElectronicArts.EADesktop','EA','a78bfa'],['Launchers de jogos','Ubisoft Connect','Ubisoft.Connect','U','a78bfa'],['Launchers de jogos','GOG Galaxy','GOG.Galaxy','G','a78bfa'],['Launchers de jogos','Battle.net','Blizzard.BattleNet','B','a78bfa'],['Launchers de jogos','Riot Client','RiotGames.LeagueOfLegends','R','a78bfa'],['Launchers de jogos','Xbox','Microsoft.GamingApp','X','a78bfa'],
-  ['Drivers e periféricos','AMD Software: Adrenalin Edition','AdvancedMicroDevicesInc.AMDRadeonSoftware','A','fb923c'],['Drivers e periféricos','NVIDIA App','Nvidia.GeForceExperience','N','fb923c'],['Drivers e periféricos','Logitech G HUB','Logitech.GHUB','L','fb923c'],['Drivers e periféricos','SteelSeries GG','SteelSeries.GG','S','fb923c'],['Drivers e periféricos','Razer Synapse 4','RazerInc.RazerInstaller.Synapse4','R','fb923c'],['Drivers e periféricos','Redragon Lamia H320 (driver)','','R','fb923c'],
-  ['Comunicação','Discord','Discord.Discord','D','60a5fa'],['Comunicação','Telegram','Telegram.TelegramDesktop','T','60a5fa'],['Comunicação','WhatsApp','WhatsApp.WhatsApp','W','60a5fa'],['Comunicação','Zoom Workplace','Zoom.Zoom','Z','60a5fa'],
+  ['Launchers de jogos','Steam','Valve.Steam','S','a78bfa'],['Launchers de jogos','Epic Games Launcher','EpicGames.EpicGamesLauncher','E','a78bfa'],['Launchers de jogos','EA app','ElectronicArts.EADesktop','EA','a78bfa'],['Launchers de jogos','Ubisoft Connect','Ubisoft.Connect','U','a78bfa'],['Launchers de jogos','GOG Galaxy','GOG.Galaxy','G','a78bfa'],['Launchers de jogos','Battle.net','Blizzard.BattleNet','B','a78bfa'],['Launchers de jogos','Riot Client','RiotGames.LeagueOfLegends.BR','R','a78bfa'],['Launchers de jogos','Xbox','9MV0B5HZVK9Z','X','a78bfa'],
+  ['Drivers e periféricos','AMD Software: Adrenalin Edition','','A','fb923c'],['Drivers e periféricos','NVIDIA App','XP8CLZL93F5Z4P','N','fb923c'],['Drivers e periféricos','Logitech G HUB','Logitech.GHUB','L','fb923c'],['Drivers e periféricos','SteelSeries GG','SteelSeries.GG','S','fb923c'],['Drivers e periféricos','Razer Synapse 4','RazerInc.RazerInstaller.Synapse4','R','fb923c'],['Drivers e periféricos','Redragon Lamia H320 (driver)','','R','fb923c'],
+  ['Comunicação','Discord','Discord.Discord','D','60a5fa'],['Comunicação','Telegram','Telegram.TelegramDesktop','T','60a5fa'],['Comunicação','WhatsApp','9NKSQGP7F2NH','W','60a5fa'],['Comunicação','Zoom Workplace','Zoom.Zoom','Z','60a5fa'],
   ['Entretenimento','Spotify','9NCBCSZSJRSB','S','60a5fa'],['Entretenimento','OBS Studio','OBSProject.OBSStudio','O','60a5fa'],['Entretenimento','VLC media player','VideoLAN.VLC','V','60a5fa'],['Entretenimento','Audacity','Audacity.Audacity','A','60a5fa'],['Entretenimento','foobar2000','PeterPawlowski.foobar2000','F','60a5fa'],['Entretenimento','Plex Media Server','Plex.PlexMediaServer','P','60a5fa'],
   ['Utilitários','WinRAR','RARLab.WinRAR','R','34d399'],['Utilitários','7-Zip','7zip.7zip','7','34d399'],['Utilitários','Visual C++ Redistributable','Microsoft.VCRedist.2015+.x64','C++','34d399'],['Utilitários','DirectX Runtime','Microsoft.DirectX','DX','34d399'],['Utilitários','MSI Afterburner','Guru3D.Afterburner','M','34d399'],['Utilitários','Everything','voidtools.Everything','E','34d399'],['Utilitários','TreeSize Free','JAMSoftware.TreeSize.Free','T','34d399'],['Utilitários','SpaceSniffer','UderzoSoftware.SpaceSniffer','S','34d399'],['Utilitários','CrystalDiskInfo','CrystalDewWorld.CrystalDiskInfo','C','34d399'],['Utilitários','HWMonitor','CPUID.HWMonitor','H','34d399'],['Utilitários','CPU-Z','CPUID.CPU-Z','C','34d399'],['Utilitários','GPU-Z','TechPowerUp.GPU-Z','G','34d399'],
   ['Navegadores','Google Chrome','Google.Chrome','C','22d3ee'],['Navegadores','Mozilla Firefox','Mozilla.Firefox','F','22d3ee'],['Navegadores','Opera','Opera.Opera','O','22d3ee'],['Navegadores','Opera GX','Opera.OperaGX','O','22d3ee'],['Navegadores','Brave','Brave.Brave','B','22d3ee'],['Navegadores','Microsoft Edge','Microsoft.Edge','E','22d3ee'],
@@ -10,8 +10,9 @@ const catalog = [
 ].map(([category,name,wingetId,mark,color])=>({category,name,wingetId,mark,color}));
 catalog.find(app=>app.name==='Redragon Lamia H320 (driver)').downloadUrl='https://solidpower.cloudstorage.pw/SoftwaresRedragon/Headsets/Redragon%20Lamia%20H320%20Headset.7z';
 catalog.find(app=>app.name==='Redragon Lamia H320 (driver)').downloadMode='direct';
-catalog.find(app=>app.name==='Spotify').source='msstore';
-const brandIcons={'Steam':'steam','Epic Games Launcher':'epic','EA app':'ea','Ubisoft Connect':'ubisoft','GOG Galaxy':'gog','Battle.net':'battlenet','AMD Software: Adrenalin Edition':'amd','NVIDIA App':'nvidia','SteelSeries GG':'steelseries','Discord':'discord','Telegram':'telegram','WhatsApp':'whatsapp','Spotify':'spotify','OBS Studio':'obs','VLC':'vlc','7-Zip':'7zip','Git':'git','Docker Desktop':'docker','Node.js LTS':'nodejs','Google Chrome':'chrome','Mozilla Firefox':'firefox'};
+for(const name of ['Spotify','Xbox','NVIDIA App','WhatsApp'])catalog.find(app=>app.name===name).source='msstore';
+catalog.find(app=>app.name==='AMD Software: Adrenalin Edition').downloadUrl='https://www.amd.com/pt/support/download/drivers.html';
+const brandIcons={'Steam':'steam','Epic Games Launcher':'epic','EA app':'ea','Ubisoft Connect':'ubisoft','GOG Galaxy':'gog','Battle.net':'battlenet','AMD Software: Adrenalin Edition':'amd','NVIDIA App':'nvidia','SteelSeries GG':'steelseries','Discord':'discord','Telegram':'telegram','WhatsApp':'whatsapp','Spotify':'spotify','OBS Studio':'obs','VLC media player':'vlc','7-Zip':'7zip','Git':'git','Docker Desktop':'docker','Node.js LTS':'nodejs','Google Chrome':'chrome','Mozilla Firefox':'firefox'};
 catalog.forEach(app=>{app.icon=brandIcons[app.name]||''});
 const presets = {
   'Essencial':['Google Chrome','Mozilla Firefox','7-Zip','Discord','Spotify','Visual C++ Redistributable'],
@@ -48,12 +49,14 @@ function normalizeApp(app) {
 }
 const storedValue=read('sm-apps',[]), storedApps=Array.isArray(storedValue)?storedValue:[];
 const standardKeys=new Set([...catalog.flatMap(app=>[app.name.toLowerCase(),app.wingetId&&app.wingetId.toLowerCase()].filter(Boolean)),...Object.keys(legacyNames)]);
-let apps=catalog.map(standard=>{const saved=storedApps.find(item=>item&&(item.wingetId?.toLowerCase()===standard.wingetId?.toLowerCase()||item.name?.toLowerCase()===standard.name.toLowerCase()));return normalizeApp({...saved,...standard,downloadUrl:saved?.downloadUrl||standard.downloadUrl,downloadMode:saved?.downloadMode||standard.downloadMode})});
+let apps=catalog.map(standard=>{const saved=storedApps.find(item=>item&&((standard.wingetId&&item.wingetId?.toLowerCase()===standard.wingetId.toLowerCase())||item.name?.toLowerCase()===standard.name.toLowerCase()));return normalizeApp({...saved,...standard,downloadUrl:saved?.downloadUrl||standard.downloadUrl,downloadMode:saved?.downloadMode||standard.downloadMode})});
 for(const saved of storedApps){if(!saved)continue;const key=saved.wingetId?.toLowerCase()||saved.name?.toLowerCase();if(!standardKeys.has(key)){const app=normalizeApp(saved);if(!apps.some(item=>item.name.toLowerCase()===app.name.toLowerCase()))apps.push(app)}}
 const savedQueue=read('sm-queue',[]);
 const queue = new Set((Array.isArray(savedQueue)?savedQueue:[]).map(name=>legacyNames[String(name).toLowerCase()]||name));
 const storedLists=read('sm-lists', []);
 let lists = (Array.isArray(storedLists)?storedLists:[]).filter(list=>list&&typeof list.id==='string'&&typeof list.name==='string'&&Array.isArray(list.apps)).map(list=>({...list,apps:list.apps.map(normalizeApp)}));
+// Apps sem Winget ID não têm botão para sair da fila, então não podem ficar nela.
+for(const name of queue)if(!apps.some(app=>app.name===name&&app.wingetId))queue.delete(name);
 let category = 'Todos';
 let page = 'catalog';
 let installing = false;
@@ -140,7 +143,7 @@ function applyTheme(value){theme=value;localStorage.setItem('sm-theme',theme);re
 
 document.querySelectorAll('[data-window]').forEach(button=>button.onclick=()=>window.electronAPI.controlWindow(button.dataset.window));
 document.querySelectorAll('[data-page]').forEach(button=>button.onclick=()=>{page=button.dataset.page;category='Todos';$('#pageTitle').textContent=page==='queue'?'Minha fila':'Monte seu setup';$('#pageSubtitle').textContent=page==='queue'?'Revise os aplicativos selecionados antes de instalar.':'Escolha os aplicativos para montar seu novo Windows.';document.querySelectorAll('[data-page]').forEach(item=>item.classList.toggle('nav-active',item===button));render()});
-document.querySelectorAll('.preset').forEach(button=>button.onclick=()=>{for(const name of presets[button.dataset.preset]||[])queue.add(name);persist();log(`Preset ${button.dataset.preset} adicionado à fila.`)});
+document.querySelectorAll('.preset').forEach(button=>button.onclick=()=>{for(const name of presets[button.dataset.preset]||[])if(apps.some(app=>app.name===name&&app.wingetId))queue.add(name);persist();log(`Preset ${button.dataset.preset} adicionado à fila.`)});
 $('#filter').addEventListener('input',render);
 $('#addApp').onclick=()=>{setModal('#modal',true);$('#aiResult').textContent='';$('#searchName').focus()};
 $('#closeModal').onclick=$('#cancelModal').onclick=()=>setModal('#modal',false);
@@ -212,7 +215,7 @@ $('#saveApp').onclick=()=>{
   if(id&&!/^[\w.+-]+$/.test(id)){$('#aiResult').textContent='Winget ID inválido. Use letras, números, ponto, hífen, sublinhado ou +.';return}
   if(url){try{const parsed=new URL(url);if(!['https:','http:'].includes(parsed.protocol))throw new Error()}catch{$('#aiResult').textContent='A URL precisa começar com https:// ou http://.';return}}
   const app={name,category:$('#manualCategory').value.trim()||'Personalizados',wingetId:id,downloadUrl:url,downloadMode:$('#manualDownloadMode').value,icon:iconFor(name),mark:name.slice(0,2).toUpperCase(),color:'60a5fa'};
-  apps=apps.filter(item=>item.name.toLowerCase()!==name.toLowerCase());apps.push(app);if(id)queue.add(name);persist();setModal('#modal',false);
+  apps=apps.filter(item=>item.name.toLowerCase()!==name.toLowerCase());apps.push(app);if(id)queue.add(name);else queue.delete(name);persist();setModal('#modal',false);
   for(const selector of ['#manualName','#manualCategory','#manualId','#manualUrl','#searchName'])$(selector).value='';
   if(!id)log(`${name} foi adicionado com link direto. Use “Abrir site” no cartão.`);
 };
