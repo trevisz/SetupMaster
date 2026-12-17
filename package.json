@@ -1,6 +1,6 @@
 {
   "name": "setupmaster",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Instalador de aplicativos Windows baseado em winget.",
   "main": "main.js",
   "author": "SetupMaster contributors",
@@ -39,7 +39,10 @@
     ],
     "win": {
       "icon": "assets/setupmaster.ico",
-      "target": ["nsis", "portable"]
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
     "nsis": {
       "artifactName": "SetupMaster-${version}-Setup.${ext}",
